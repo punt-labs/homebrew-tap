@@ -10,6 +10,8 @@
 .env*.local
 !.env.example
 .envrc.local
+.direnv
+.biff.local
 .claude/settings.local.json
 .claude/settings.local.*
 .claude/mcp.local.json
@@ -24,6 +26,20 @@
 .punt-labs/**/local/**
 .punt-labs/**/*.local.*
 .punt-labs/quarry/captures/
+# Ethos mission lock files are per-run runtime churn, never committed.
+# missions/ is NOT blanket-ignored here -- vox's own .gitignore tracks
+# durable mission records (contract.yaml, results.yaml, reflections.yaml,
+# log.jsonl) under .punt-labs/ethos/missions/ by design. The mission-wide
+# .create.lock is covered by the global **/.create.lock below;
+# missions/**/.lock catches a per-mission lock at any nesting depth.
+# ethos owns its sessions/ entry: its storage upgrade removes that line
+# from every repo, so the template does not carry it.
+#
+# The rollout script's dedup exempts .punt-labs/ethos/ specifically
+# (ethos policy is per-repo, not universal -- see
+# gitignore-canonical-rollout.sh) so a repo's own .punt-labs/ethos/* rule
+# survives rollout untouched.
+.punt-labs/ethos/missions/**/.lock
 .punt-labs/vox/ephemeral/
 .punt-labs/vox/vox.local.md
 .punt-labs/lux.md
@@ -49,18 +65,13 @@
 .CLAUDE.md.punt-import.lock
 **/.create.lock
 
-# --- Beads runtime state ---
-.beads/bd.sock*
-.beads/beads.db*
-.beads/daemon-*
-.beads/daemon.log
-.beads/daemon-error
-.beads/.local_version
-
 # --- Scratch / temp ---
+# .tmp/ is the repo-local TMPDIR (set via .envrc). We keep the directory but
+# ignore its contents. Do NOT add a bare `*.tmp` pattern here — it would match
+# the `.tmp` directory itself, preventing git from descending, and then the
+# `!.tmp/.gitkeep` negation could not re-include the tracked marker.
 .tmp/*
 !.tmp/.gitkeep
-*.tmp
 CLAUDE.md.tmp
 
 # --- Worktrees ---
@@ -157,14 +168,10 @@ timeline.xctimeline
 *.toc
 
 # === Repo-specific ===
+# Kept from this repo's earlier canonical block (not in the template).
+*.tmp
+
 # OS generated files
-.DS_Store
-.DS_Store?
-._*
-.Spotlight-V100
-.Trashes
-ehthumbs.db
-Thumbs.db
 
 # Environment
 
@@ -180,6 +187,5 @@ Thumbs.db
 # pattern is broad because the lock's name is the host file's, and tools
 # differ on the suffix — .CLAUDE.md.lock and .CLAUDE.md.punt-import.lock
 # both appear.
-.*.lock
 
 # ethos: shared machine-local zone (never track)
