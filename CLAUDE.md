@@ -60,16 +60,18 @@ When an upstream tool ships a new release:
 
 ## Code Review Flow
 
-PR review follows punt-kit/standards/pr-review.md: local review (qodo review +
+PR review follows punt-kit/standards/pr-review.md: local review (Qodo's
+`start-pre-pr-review` on the Qodo MCP server, never the `qodo` CLI, +
 silent-failure-hunter + code-reviewer) before the PR, then Qodo and Bugbot
 once at open, at most two rounds, Copilot only on request.
 
-1. **Run local review** — `qodo review` + silent-failure-hunter +
-   code-reviewer on the diff; fix what they find before the PR opens.
+1. **Run local review** — Qodo's `start-pre-pr-review` (Qodo MCP server) +
+   silent-failure-hunter + code-reviewer on the diff; fix what they find
+   before the PR opens.
 2. **Create PR** — push branch, open PR via `mcp__github__create_pull_request`.
-3. **Answer every finding.** Qodo findings through the qodo CLI
-   (`mark-implemented` or `dismiss`, with the reason); every other finding by a
-   commit or a reasoned reply. There is no such thing as "pre-existing" or
+3. **Answer every finding.** Qodo findings through the Qodo MCP tools
+   (`pr-review-mark-implemented` or `pr-review-dismiss`, with the reason);
+   every other finding by a commit or a reasoned reply. There is no such thing as "pre-existing" or
    "unrelated to this change" — if you can see it, you own it. If a checksum is
    wrong, the user gets a broken install; fix it.
 4. **Merge** via `mcp__github__merge_pull_request` (not `gh pr merge`) when
