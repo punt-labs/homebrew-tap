@@ -8,25 +8,25 @@ class McpProxy < Formula
 
   on_macos do
     on_arm do
-      url "https://github.com/punt-labs/mcp-proxy/releases/download/v0.1.0/mcp-proxy-darwin-arm64"
-      sha256 "581506a4d844b14267d9fa4a4f51e18e0216f30359a4567e31bb2a1491d5b253"
+      url "https://github.com/punt-labs/mcp-proxy/releases/download/v0.7.0/mcp-proxy-darwin-arm64"
+      sha256 "aa0778a77c2afa5a50f9c4ed13edcd4e5b5d63f9a7e461162c319d8fc9dbae3a"
     end
 
     on_intel do
-      url "https://github.com/punt-labs/mcp-proxy/releases/download/v0.1.0/mcp-proxy-darwin-amd64"
-      sha256 "ba3e334544ba33a7474d3d1b5e0809cf55918e4526eb68ddc15b17f70f023d05"
+      url "https://github.com/punt-labs/mcp-proxy/releases/download/v0.7.0/mcp-proxy-darwin-amd64"
+      sha256 "97a378de08b4c1d4982359bd4f407a1deee3e0d63f40970c44e27f5a508193bf"
     end
   end
 
   on_linux do
     on_arm do
-      url "https://github.com/punt-labs/mcp-proxy/releases/download/v0.1.0/mcp-proxy-linux-arm64"
-      sha256 "0ca480a78e9ad6441d06e58fb1a4b30ba345f99333456f517387bf9b404c32b7"
+      url "https://github.com/punt-labs/mcp-proxy/releases/download/v0.7.0/mcp-proxy-linux-arm64"
+      sha256 "09fc38785c1b0ae016c751e18ca0642e5530fc3203342cb56b77cff21103e43d"
     end
 
     on_intel do
-      url "https://github.com/punt-labs/mcp-proxy/releases/download/v0.1.0/mcp-proxy-linux-amd64"
-      sha256 "93bb6891a4c27208b3521c152de1291eb86302ed2d3d8013e74634a5baf935d7"
+      url "https://github.com/punt-labs/mcp-proxy/releases/download/v0.7.0/mcp-proxy-linux-amd64"
+      sha256 "f32f1fb992efab342290e9337c637a1abd5800f1633927ab567b7d6c62569971"
     end
   end
 
@@ -36,6 +36,9 @@ class McpProxy < Formula
   end
 
   test do
-    assert_match "Usage:", shell_output("#{bin}/mcp-proxy 2>&1", 2)
+    system "#{bin}/mcp-proxy", "version"
+    assert_equal "mcp-proxy #{version}", shell_output("#{bin}/mcp-proxy --version").strip
+    result = shell_output("#{bin}/mcp-proxy --config missing --profile-version 1 --check-config 2>&1", 1)
+    assert_match "profile is required", result
   end
 end
