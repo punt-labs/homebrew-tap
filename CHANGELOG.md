@@ -13,6 +13,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ### Changed
 
+- mcp-proxy: bump to v0.7.0. Named profiles are required when using `--config`.
 - ethos: bump to v5.3.2
 - ethos: bump to v5.3.1
 - Add an Ethos snapshot profile for the existing formula style handoff gate.
