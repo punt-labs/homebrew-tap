@@ -9,8 +9,8 @@ class Quarry < Formula
 
   desc "Local semantic search engine — extract searchable knowledge from any document"
   homepage "https://github.com/punt-labs/quarry"
-  url "https://files.pythonhosted.org/packages/07/52/6f3e55219c18d316714b97d9eae712b66ab8e1d9a0fd5c3b2b3c4f1eb6fe/punt_quarry-4.0.0.tar.gz"
-  sha256 "9e4ea1a203d80d018cc191d089bd1bdd87d84881c0deb993abb99d94d21783ba"
+  url "https://files.pythonhosted.org/packages/05/40/d8ee1d34a096d8b12013f6db6ae2133f5af6786deb08f1e56bddcaf9f266/punt_quarry-4.1.0.tar.gz"
+  sha256 "a3dd51166d532feb5f5a034c51d29848bfc981a0ca52cc3c7230e830006ade32"
   license "MIT"
 
   depends_on "cmake" => :build # pyarrow sdist builds against apache-arrow
@@ -234,8 +234,8 @@ class Quarry < Formula
   end
 
   resource "filelock" do
-    url "https://files.pythonhosted.org/packages/d5/98/771d8ca889f220d7d7e352addf500666368f0fd081c6080a83767580c6e4/filelock-4.2.1.tar.gz"
-    sha256 "c4c937ccac2a813cee448e662a56366cfb374c0f8702e75f295c412cc1c5d5a3"
+    url "https://files.pythonhosted.org/packages/fd/31/6a97257d2f6c287adae314ac5cdaf20fd89d700497daacbb16b9fa415b73/filelock-4.7.0.tar.gz"
+    sha256 "e8bd243a446fc6d5b72beaf66ea9c8fe861b9c9282cd22866c41e9899182c076"
   end
 
   resource "flatbuffers" do
@@ -383,11 +383,6 @@ class Quarry < Formula
     sha256 "94edc256424af38762eb31306eed28beb9f0efc50a8837492c9d6fd6004aed79"
   end
 
-  resource "pathspec" do
-    url "https://files.pythonhosted.org/packages/5a/82/42f767fc1c1143d6fd36efb827202a2d997a375e160a71eb2888a925aac1/pathspec-1.1.1.tar.gz"
-    sha256 "17db5ecd524104a120e173814c90367a96a98d07c45b2e10c2f3919fff91bf5a"
-  end
-
   resource "pillow" do
     url "https://files.pythonhosted.org/packages/ce/a4/9cc30690a394a8305e8be4c9036aa16d0dfddadd09079860b582f562496d/pillow-13.0.0.tar.gz"
     sha256 "cdcd1ba258178f7356d74170c9a81ba4eab6a5d55748bc402a5a2a6fe6be3510"
@@ -409,8 +404,8 @@ class Quarry < Formula
   end
 
   resource "pyarrow" do
-    url "https://files.pythonhosted.org/packages/ec/34/17c34cb38e5d940e38f0f0d9fdfa0e8a506676409ea9b85aff7e3079f831/pyarrow-26.0.0.tar.gz"
-    sha256 "0cccd36e00ea3afeb52ded61f2721ce71f604853d70c45365c58324eb773d6ae"
+    url "https://files.pythonhosted.org/packages/bc/5e/9cb2a56d5e293aab4e2fbecc5b0620d93227d66b8d5a63c554c31e1f80fe/pyarrow-26.0.1.tar.gz"
+    sha256 "93affcbd8a343e98dc19e9ec8fe17271ebf8fe98102d8b7454175074409f8b72"
   end
 
   resource "pyclipper" do
@@ -584,8 +579,8 @@ class Quarry < Formula
   end
 
   resource "typer" do
-    url "https://files.pythonhosted.org/packages/36/bf/8825b5929afd84d0dabd606c67cd57b8388cb3ec385f7ef19c5cc2202069/typer-0.21.1.tar.gz"
-    sha256 "ea835607cd752343b6b2b7ce676893e5a0324082268b48f27aa058bdb7d2145d"
+    url "https://files.pythonhosted.org/packages/f4/8f/4583099c74623e04610d9df01ff58a9217935e88fdbd4b14167ebe99c134/typer-0.29.3.tar.gz"
+    sha256 "8189a53bb9684dc551e0b61e71904b323214884f2eb14bfe71aa859ae980d10a"
   end
 
   resource "typing-extensions" do
@@ -599,8 +594,8 @@ class Quarry < Formula
   end
 
   resource "ultimate-sitemap-parser" do
-    url "https://files.pythonhosted.org/packages/c3/95/4b4bfd9bc572fdfd5c0ff70c85cd1b220181aaa6eb7cc70a0d2255444c10/ultimate_sitemap_parser-1.8.1.tar.gz"
-    sha256 "6cf5ae0cfd83a2af5650402fc0ec462c83ac7558ef781fba9c012d1db123344f"
+    url "https://files.pythonhosted.org/packages/78/5a/45e2f75d0932022eef3eab9921cd5dbe2a06dc20e2ebc91d3c82686810fa/ultimate_sitemap_parser-1.8.2.tar.gz"
+    sha256 "dc3fd0f64412065b1923476532ac061ca64e3ce767cd007732f6cb43673885ca"
   end
 
   resource "urllib3" do
@@ -616,11 +611,6 @@ class Quarry < Formula
   resource "watchdog" do
     url "https://files.pythonhosted.org/packages/db/7d/7f3d619e951c88ed75c6037b246ddcf2d322812ee8ea189be89511721d54/watchdog-6.0.0.tar.gz"
     sha256 "9ddf7c82fda3ae8e24decda1338ede66e1c99883db93711d8fb941eaa2d8c282"
-  end
-
-  resource "websockets" do
-    url "https://files.pythonhosted.org/packages/75/79/590c5f0cc7d1661195aeefccb0e342b79f4c77d368d526d028821a390332/websockets-17.4.tar.gz"
-    sha256 "09d3939b70df0c8ad2da145ebd50978bccaee1d565e838b0e7921a34d38571eb"
   end
 
   resource "xlsxwriter" do
